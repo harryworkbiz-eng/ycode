@@ -62,7 +62,7 @@ export function plural(count: number, one: string, many = `${one}s`): string {
 
 export function shorten(text: string, length: number): string {
   if (text.length <= length) return text;
-  return text.slice(0, length) + '...';
+  return text.slice(0, length - 3) + '...';
 }
 
 export function initials(name: string): string {

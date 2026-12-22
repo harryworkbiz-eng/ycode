@@ -58,6 +58,12 @@ export function percent(value: number, min: number, max: number): number {
   return ((value - min) / (max - min)) * 100;
 }
 
+/** Joins words with commas and a final "and". */
+export function joinWords(words: string[]): string {
+  if (words.length < 2) return words.join('');
+  return `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
+}
+
 export function plural(count: number, one: string, many = `${one}s`): string {
   return count === 1 ? `${count} ${one}` : `${count} ${many}`;
 }

@@ -1,12 +1,13 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 
 .list-item {
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
 }
 
 .list-item:hover {

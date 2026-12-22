@@ -1,13 +1,13 @@
 /** Small helpers that turn values into text. Test file for review screens. */
 
-export type Unit = 'px' | 'rem' | '%';
+export type Unit = 'px' | 'rem' | 'em' | '%';
 
 export interface Size {
   value: number;
   unit: Unit;
 }
 
-const UNITS: Unit[] = ['px', 'rem', '%'];
+const UNITS: Unit[] = ['px', 'rem', 'em', '%'];
 
 export function isUnit(input: string): input is Unit {
   return UNITS.includes(input as Unit);
@@ -32,7 +32,9 @@ export function clamp(value: number, min: number, max: number): number {
 
 /** Wrap a number between two limits. */
 export function wrap(value: number, min: number, max: number): number {
-  return ((value - min) % (max - min)) + min;
+  const range = max - min;
+  if (range === 0) return min;
+  return ((((value - min) % range) + range) % range) + min;
 }
 
 /** Snap a number between two limits. */
@@ -62,9 +64,15 @@ export function plural(count: number, one: string, many = `${one}s`): string {
 
 export function shorten(text: string, length: number): string {
   if (text.length <= length) return text;
-  return text.slice(0, length) + '...';
+  return `${text.slice(0, length - 1).trimEnd()}…`;
 }
 
 export function initials(name: string): string {
-  return name.split(' ').map((part) => part[0]).join('').toUpperCase();
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
 }
